@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>商品详情页</title>
+    <style>
+        :root {
+            --primary-orange: #ff6600;
+            --bg-gray: #f5f5f5;
+            --tab-h: 50px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, "PingFang SC", sans-serif;
+            background-color: var(--bg-gray);
+            scroll-behavior: smooth;
+        }
+
+        /* 动态吸顶 Tab 锚点 (初始隐藏) */
+        .dynamic-tab-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--tab-h);
+            background: #fff;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            /* 动画效果 */
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dynamic-tab-bar.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* 可横向滑动的容器 */
+        .tab-scroll-container {
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            height: 100%;
+        }
+        .tab-scroll-container::-webkit-scrollbar { display: none; }
+
+        .tab-list {
+            display: inline-flex;
+            padding: 0 10px;
+            height: 100%;
+            align-items: center;
+        }
+
+        .tab-item {
+            display: inline-block;
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            padding: 0 15px;
+            height: 100%;
+            line-height: var(--tab-h);
+            position: relative;
+        }
+
+        .tab-item.active {
+            color: var(--primary-orange);
+            font-weight: bold;
+        }
+
+        .tab-item.active::after {
+            content: "";
+            position: absolute;
+            bottom: 6px;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background: var(--primary-orange);
+            border-radius: 2px;
+        }
+
+        /* 内容布局 */
+        .main-content {
+            padding-bottom: 80px;
+        }
+
+        /* 模块容器 */
+        section {
+            background: #fff;
+            margin-bottom: 10px;
+            padding: 20px 15px;
+            min-height: 250px; /* 临时高度以便演示滑动效果 */
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: #333;
+        }
+        
+        .section-title::before {
+            content: "";
+            width: 4px;
+            height: 14px;
+            background: var(--primary-orange);
+            margin-right: 8px;
+            border-radius: 2px;
+        }
+
+        /* 首屏展示区 */
+        .hero-area {
+            background: #fff;
+            margin-bottom: 10px;
+        }
+
+        .placeholder-hero {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-size: 18px;
+        }
+
+        .product-brief {
+            padding: 20px 15px;
+        }
+
+        /* 底部固定栏 */
+        .footer-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            box-sizing: border-box;
+            border-top: 1px solid #eee;
+            z-index: 1001;
+        }
+
+        .action-btn {
+            background: linear-gradient(90deg, #ff9000, #ff5000);
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="dynamic-tab-bar" id="navBar">
+        <div class="tab-scroll-container" id="tabScroll">
+            <div class="tab-list">
+                <a href="#order-info" class="tab-item active">订货商品信息</a>
+                <a href="#stock-info" class="tab-item">库存信息</a>
+                <a href="#sales-info" class="tab-item">售卖商品信息</a>
+                <a href="#data-summary" class="tab-item">数据概况</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="hero-area">
+            <div class="placeholder-hero">商品图占位</div>
+            <div class="product-brief">
+                <div style="font-size: 20px; font-weight: bold;">旺仔牛奶罐头24罐</div>
+                <div style="color: #e60012; font-size: 24px; font-weight: bold; margin-top: 10px;">¥ 54.00</div>
+            </div>
+        </div>
+
+        <section id="order-info">
+            <div class="section-title">订货商品信息</div>
+        </section>
+
+        <section id="stock-info">
+            <div class="section-title">库存信息</div>
+        </section>
+
+        <section id="sales-info">
+            <div class="section-title">售卖商品信息</div>
+        </section>
+
+        <section id="data-summary" style="min-height: 800px;">
+            <div class="section-title">数据概况</div>
+        </section>
+    </div>
+
+    <div class="footer-bar">
+        <div style="font-size: 14px; font-weight: bold; color: var(--primary-orange);">¥ 54.00</div>
+        <button class="action-btn">加入购物车</button>
+    </div>
+
+    <script>
+        const navBar = document.getElementById('navBar');
+        const orderSection = document.getElementById('order-info');
+        const sections = document.querySelectorAll('section[id]');
+        const tabItems = document.querySelectorAll('.tab-item');
+        const tabScroll = document.getElementById('tabScroll');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+            
+            // 设定触发高度：当“订货商品信息”模块到达顶部时
+            const triggerPoint = orderSection.offsetTop;
+
+            // 1. Tab 栏显隐（直接置顶，无标题栏）
+            if (scrollY >= triggerPoint) {
+                navBar.classList.add('active');
+            } else {
+                navBar.classList.remove('active');
+            }
+
+            // 2. 锚点高亮与自动滑动对齐
+            let current = "";
+            sections.forEach(sec => {
+                // 扣除 Tab 栏高度作为偏移量
+                if (scrollY >= sec.offsetTop - 60) {
+                    current = sec.getAttribute('id');
+                }
+            });
+
+            tabItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                    
+                    // 计算偏移量使 Tab 居中
+                    const offset = item.offsetLeft - (tabScroll.offsetWidth / 2) + (item.offsetWidth / 2);
+                    tabScroll.scrollTo({ left: offset, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
